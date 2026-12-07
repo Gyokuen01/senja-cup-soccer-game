@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Senja Cup — Sepak Bola 5v5</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #0b1220; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #fff; }
+  #app { width: 1280px; margin: 0 auto; }
+  #scoreboard {
+    height: 60px; display: flex; align-items: center; gap: 16px;
+    padding: 0 18px; background: linear-gradient(180deg, #1b2742, #111a2e);
+    border-bottom: 3px solid #f2c14e;
+  }
+  .team { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 1px; }
+  .team .dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #fff; }
+  .team.home .dot { background: #d92626; }
+  .team.away .dot { background: #2456d8; }
+  .team .name { font-size: 20px; }
+  .team .score {
+    font-size: 34px; font-weight: 900; line-height: 1; min-width: 44px; text-align: center;
+    background: #0b1220; border-radius: 8px; padding: 4px 6px;
+  }
+  .mid { margin: 0 auto; text-align: center; }
+  #clock { font-size: 30px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+  #phase-label { font-size: 11px; letter-spacing: 2px; color: #f2c14e; font-weight: 700; }
+  .cup { text-align: right; font-size: 11px; line-height: 1.5; color: #aeb8cc; }
+  .cup b { color: #fff; font-size: 13px; letter-spacing: 2px; }
+  #stage { position: relative; width: 1280px; height: 660px; }
+  #game { display: block; width: 1280px; height: 660px; }
+  #banner {
+    position: absolute; left: 0; right: 0; top: 110px; text-align: center;
+    opacity: 0; transform: scale(0.85); transition: opacity 0.18s, transform 0.18s;
+    pointer-events: none;
+  }
+  #banner.show { opacity: 1; transform: scale(1); }
+  #banner-text {
+    font-size: 72px; font-weight: 900; letter-spacing: 4px; color: #ffd23e;
+    text-shadow: 0 4px 0 #7a4d00, 0 8px 24px rgba(0,0,0,0.7);
+  }
+  #banner-sub { font-size: 22px; font-weight: 700; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.8); margin-top: 6px; }
+  #title-hint {
+    display: none; position: absolute; left: 0; right: 0; bottom: 74px; text-align: center;
+    font-size: 17px; font-weight: 600; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,0.9);
+  }
+  #title-hint .keys { color: #ffd23e; }
+  #panel {
+    display: none; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 460px; text-align: center; background: rgba(11, 18, 32, 0.94);
+    border: 3px solid #f2c14e; border-radius: 16px; padding: 28px 24px;
+  }
+  #panel.show { display: block; }
+  #panel h2 { margin: 0 0 8px; font-size: 26px; letter-spacing: 3px; color: #f2c14e; }
+  #panel-score { font-size: 64px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+  #panel-result { font-size: 20px; font-weight: 700; margin-top: 10px; }
+  #panel p { color: #aeb8cc; font-size: 14px; margin: 14px 0 0; }
+  #selftest {
+    display: none; position: absolute; left: 8px; top: 8px; z-index: 5;
+    background: rgba(0,0,0,0.8); color: #7ee787; font-size: 11px; padding: 8px; margin: 0;
+    max-width: 420px; max-height: 640px; overflow: auto; white-space: pre-wrap;
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="scoreboard">
+    <div class="team home">
+      <span class="dot"></span>
+      <span class="name">MERAH SENJA</span>
+      <span class="score" id="sb-home-score">0</span>
+    </div>
+    <div class="mid">
+      <div id="clock">02:00</div>
+      <div id="phase-label">KICK-OFF</div>
+    </div>
+    <div class="team away">
+      <span class="score" id="sb-away-score">0</span>
+      <span class="name">BIRU PESISIR</span>
+      <span class="dot"></span>
+    </div>
+    <div class="cup">
+      <b>SENJA CUP</b> · 5v5 · 2:00<br>
+      WASD gerak · Space tembak · X/klik umpan · Shift sprint · Tab ganti pemain
+    </div>
+  </header>
+  <div id="stage">
+    <canvas id="game" width="1280" height="660"></canvas>
+    <div id="banner"><div id="banner-text"></div><div id="banner-sub"></div></div>
+    <div id="title-hint"><span class="keys">Tekan ENTER</span> untuk kick-off — WASD gerak, Space tembak, X umpan, Shift sprint</div>
+    <div id="panel">
+      <h2>PELUIT PANJANG</h2>
+      <div id="panel-score">0 — 0</div>
+      <div id="panel-result"></div>
+      <p>Tekan R untuk main lagi</p>
+    </div>
+    <pre id="selftest"></pre>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
